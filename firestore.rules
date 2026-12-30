@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// MentorCampus Firestore Security Rules
+// All reads and writes are executed server-side via the Express API using the
+// Firebase Admin SDK (which bypasses these rules after authenticating requests
+// and strictly stripping private mentor fields on public endpoints).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
